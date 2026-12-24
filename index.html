@@ -1053,6 +1053,7 @@ const lblCard=()=>{const i=S.lask&&itm(S.lask);return i?`<div class="card" style
 const BUSYV=['sell','sco','scopay','scocash','scochg','scodone','pay','change','done','bags','pad','weigh','serial','check','print'];
 function extras(){const M=document.getElementById('main');if(!NEWDEF||!live())return;
 if(!BUSYV.includes(S.view))M.insertAdjacentHTML('afterbegin',lblCard());
+const row=S.view==='sell'&&M.querySelector('.row3');if(row)row.insertAdjacentHTML('afterend',`<button data-a="cheatme" style="min-height:40px;padding:6px">📋 Cheat sheet ${SCN.filter(x=>tried()[x[1]]).length}/${SCN.length}</button>`);
 const e=S.view==='items'&&S.edit;if(e&&S.on.stock){const sv=M.querySelector('[data-a="keep"]');if(sv){let at=sv;while(at.parentElement&&at.parentElement!==M&&!at.parentElement.querySelector('[data-a="step"]'))at=at.parentElement;at.insertAdjacentHTML('beforebegin',`<div class="row"><b class="f">Supplier packs of ${e.pk||1}</b><button data-a="packs" data-v="-1" aria-label="Smaller pack">−1</button><button data-a="packs" data-v="1" aria-label="Bigger pack">+1</button></div>`)}}
 const d=S.view==='rcv'&&S.rcv[0],i=d&&itm(d.id);if(i){const s=M.querySelector('.stick')||M.lastElementChild;const h=(S.rc.st!=='put'?'<button data-a="wrongbox">One box has the wrong thing</button>':(i.sn&&S.on.ser?`<label for="stsn">Serial numbers on the boxes (optional)<input id="stsn" data-stsn="1" inputmode="numeric" value="${esc(S.stsn||'')}"></label>`:''));if(h)s.insertAdjacentHTML('beforebegin',h)}}
 
@@ -1083,7 +1084,9 @@ const out=o(v);if(offer&&units)mark('bogo');if(S.rsel)return out;sel.forEach(l=>
 for(const k of Object.keys(A))W(k,(o,v)=>{const n=S.sales.length,out=o(v);if(live()&&NEWDEF){if(S.sales.length>n&&!S.sales.at(-1).ret){const rc=S.rcpt.at(-1);(rc?.l||[]).forEach(l=>{const i=itm(l.id);if(!i)return;if(i.l&&S.on.exp)mark(i.half?'disc':'sold');if(l.sn&&l.sn.length)mark('snsold')})}if(S.cres&&S.view==='cres'&&S.cres.res.some(x=>x.app!==x.got))mark('count')}return out})}
 
 // what is inside, shown on the opening pages
-const whats=()=>NEWDEF?`<div class="whats"><b>${SCN.length} real shop situations to play</b><ul><li>💵 Money: change, cards, short cash</li><li>🔁 Returns and offers</li><li>📦 Stock, deliveries and expiry</li><li>🚗 Car game, no pieces needed</li></ul><p><i>For ages 5 and up. Start with one sale.</i></p><details><summary>See all</summary>${[...new Set(SCN.map(s=>s[0]))].map(g=>`<p><b>${g}:</b> ${SCN.filter(s=>s[0]===g).map(s=>s[2]).join(' · ')}</p>`).join('')}</details></div>`:'';
+const whats=()=>NEWDEF?`<div class="whats"><b>${SCN.length} real shop situations to play</b><ul><li>💵 Money: change, cards, short cash</li><li>🔁 Returns and offers</li><li>📦 Stock, deliveries, expiry and serial numbers</li><li>🚗 Car game, no pieces needed</li></ul><p><i>For ages 5 and up. Start with one sale.</i></p><details><summary>See all</summary>${[...new Set(SCN.map(s=>s[0]))].map(g=>`<p><b>${g}:</b> ${SCN.filter(s=>s[0]===g).map(s=>s[2]).join(' · ')}</p>`).join('')}</details></div>`:'';
+
+A.cheatme=()=>{S.shp=S.cashier;S.msg='';S.view='cheat'};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled||!A[b.dataset.a])return;const m0=S.msg,v0=S.view;spoke=false;if(!A[b.dataset.a](b.dataset.v))S.sure='';if(!spoke){const l=S.view!==v0&&VL[S.view]?VL[S.view]():'',m=S.msg&&S.msg!==m0?S.msg:'',g=fg(),gt=g&&g.t!==fgl?g.t:'';fgl=g?g.t:'';if(l||m||gt)say((S.view==='done'?(m+' '+l):(l+' '+m)).trim()+' '+gt)}draw()});
 $('#snap').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';if(f)photo(f)});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){if(stream){camStop();camOn=false;link=false;draw()}}});
